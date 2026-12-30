@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABOL COMMUNITY</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+    background:#08090b;
+    color:#fff;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+.loader{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    display:grid;
+    place-items:center;
+    background:#08090b;
+    animation:loaderExit .9s 7.1s ease forwards;
+}
+
+@keyframes loaderExit{
+    to{
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+    }
+}
+
+.content{
+    position:relative;
+    width:320px;
+    height:260px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation:contentExit .9s 6.9s ease forwards;
+}
+
+@keyframes contentExit{
+    to{
+        opacity:0;
+        filter:blur(15px);
+        transform:scale(.85);
+    }
+}
+
+/* LOGO ANIMATION */
+
+.mark{
+    position:absolute;
+    width:230px;
+    height:230px;
+    display:grid;
+    place-items:center;
+    animation:markSettle 1.3s 3.1s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.ribbon{
+    position:absolute;
+    width:155px;
+    height:155px;
+    fill:none;
+    stroke-width:13;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    overflow:visible;
+}
+
+.ribbon path{
+    stroke-dasharray:520;
+    stroke-dashoffset:520;
+}
+
+.ribbon-a{
+    animation:ribbonA 3.1s cubic-bezier(.65,0,.2,1) forwards;
+}
+
+.ribbon-a path{
+    stroke:#f5f7ff;
+    filter:drop-shadow(0 0 8px #b9caff88);
+    animation:draw 1.5s .2s ease forwards;
+}
+
+.ribbon-b{
+    animation:ribbonB 3.1s cubic-bezier(.65,0,.2,1) forwards;
+}
+
+.ribbon-b path{
+    stroke:#9ba9c1;
+    filter:drop-shadow(0 0 9px #8199c966);
+    animation:draw 1.5s .35s ease forwards;
+}
+
+.ribbon-c{
+    animation:ribbonC 3.1s cubic-bezier(.65,0,.2,1) forwards;
+}
+
+.ribbon-c path{
+    stroke:#fff;
+    filter:drop-shadow(0 0 9px #ffffff66);
+    animation:draw 1.5s .5s ease forwards;
+}
+
+@keyframes draw{
+    to{stroke-dashoffset:0}
+}
+
+@keyframes ribbonA{
+    0%{transform:translate(-110px,-90px) rotate(-180deg) scale(.3);opacity:0}
+    25%{opacity:1}
+    65%{transform:translate(0,0) rotate(45deg) scale(1)}
+    100%{transform:translate(0,0) rotate(0) scale(.85)}
+}
+
+@keyframes ribbonB{
+    0%{transform:translate(110px,-90px) rotate(180deg) scale(.3);opacity:0}
+    25%{opacity:1}
+    65%{transform:translate(0,0) rotate(-75deg) scale(1)}
+    100%{transform:translate(0,0) rotate(0) scale(.85)}
+}
+
+@keyframes ribbonC{
+    0%{transform:translate(0,130px) rotate(-180deg) scale(.3);opacity:0}
+    25%{opacity:1}
+    65%{transform:translate(0,0) rotate(195deg) scale(1)}
+    100%{transform:translate(0,0) rotate(0) scale(.85)}
+}
+
+@keyframes markSettle{
+    0%{
+        transform:scale(1);
+        filter:blur(0);
+        opacity:1;
+    }
+    100%{
+        transform:scale(.91) translateY(-38px);
+        filter:blur(3px);
+        opacity:.58;
+    }
+}
+
+.mark::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:100px;
+    background:radial-gradient(ellipse,#dce8ff55,transparent 75%);
+    filter:blur(24px);
+    opacity:0;
+    z-index:-1;
+    animation:lightAppear 1.5s 3.1s forwards;
+}
+
+@keyframes lightAppear{
+    to{
+        opacity:1;
+        transform:scale(1.4);
+    }
+}
+
+/* BRAND */
+
+.brand{
+    position:absolute;
+    z-index:3;
+    font-family:Arial,sans-serif;
+    font-size:61px;
+    font-weight:900;
+    letter-spacing:7px;
+    padding-left:7px;
+    color:#fff;
+    opacity:0;
+    transform:scale(.85) translateY(12px);
+    filter:blur(10px);
+    text-shadow:
+        0 0 12px #ffffff55,
+        0 0 35px #cbdcff55,
+        0 0 65px #a9c5ff30;
+    animation:brandIn 1.2s 3.65s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes brandIn{
+    to{
+        opacity:1;
+        transform:scale(1);
+        filter:blur(0);
+    }
+}
+
+.subtitle{
+    position:absolute;
+    top:calc(50% + 48px);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:8px;
+    padding-left:8px;
+    color:#c5cedd;
+    opacity:0;
+    clip-path:inset(0 0 100% 0);
+    transform:translateY(-12px);
+    text-shadow:0 0 15px #a9c5ff55;
+    animation:subtitleIn 1s 4.3s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes subtitleIn{
+    to{
+        opacity:.9;
+        clip-path:inset(0 0 0 0);
+        transform:translateY(0);
+    }
+}
+
+/* MAIN PAGE */
+
+.main-page{
+    min-height:100vh;
+    padding:55px 20px 60px;
+    max-width:850px;
+    margin:auto;
+    opacity:0;
+    transform:translateY(25px);
+    animation:pageEnter 1s 7.15s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes pageEnter{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.page-title h1{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:3px;
+}
+
+.page-title p{
+    margin-top:10px;
+    color:#858b98;
+    font-size:11px;
+    letter-spacing:4px;
+}
+
+/* CARDS */
+
+.cards{
+    display:flex;
+    flex-direction:column;
+    gap:17px;
+}
+
+.card{
+    position:relative;
+    min-height:145px;
+    padding:19px;
+    border:1px solid #ffffff13;
+    border-radius:19px;
+    background:linear-gradient(
+        125deg,
+        #171a20,
+        #0d0f13 65%,
+        #11151d
+    );
+    box-shadow:
+        0 10px 35px #00000035,
+        inset 0 1px 0 #ffffff08;
+    overflow:hidden;
+
+    opacity:0;
+    transform:translateY(30px);
+    animation:cardEnter .8s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.card:nth-child(1){animation-delay:7.4s}
+.card:nth-child(2){animation-delay:7.55s}
+.card:nth-child(3){animation-delay:7.7s}
+.card:nth-child(4){animation-delay:7.85s}
+.card:nth-child(5){animation-delay:8s}
+
+@keyframes cardEnter{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:15%;
+    width:70%;
+    height:1px;
+    background:linear-gradient(90deg,transparent,#a8bfff66,transparent);
+}
+
+.card-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    direction:rtl;
+}
+
+.card-info{
+    flex:1;
+    min-width:0;
+}
+
+.card h2{
+    font-size:16px;
+    font-weight:700;
+    color:#f1f3f8;
+    margin-bottom:14px;
+}
+
+/* IMAGE */
+
+.image-frame{
+    width:92px;
+    height:92px;
+    flex-shrink:0;
+    border-radius:17px;
+    border:1px solid #ffffff20;
+    background:linear-gradient(145deg,#222630,#101217);
+    box-shadow:0 0 18px #8caeff0a;
+    object-fit:cover;
+    display:block;
+}
+
+/* BUTTON */
+
+.card-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:125px;
+    height:36px;
+    padding:0 17px;
+    border-radius:11px;
+    border:1px solid #aabfff40;
+    background:linear-gradient(135deg,#252c3a,#171b24);
+    color:#e7ecfa;
+    font-size:11px;
+    font-weight:600;
+    text-decoration:none;
+    transition:.3s ease;
+}
+
+.card-button:hover{
+    background:#dce5ff;
+    color:#10131a;
+    box-shadow:0 0 22px #aabfff35;
+    transform:translateY(-2px);
+}
+
+.card-button:active{
+    transform:scale(.96);
+}
+
+@media(max-width:480px){
+    .main-page{
+        padding:45px 15px;
+    }
+
+    .card{
+        min-height:130px;
+        padding:15px;
+    }
+
+    .image-frame{
+        width:78px;
+        height:78px;
+    }
+
+    .card h2{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div class="loader">
+
+    <div class="content">
+
+        <div class="mark">
+
+            <svg class="ribbon ribbon-a" viewBox="0 0 160 160">
+                <path d="M30 125 L80 25 Q86 14 93 29 L135 112"/>
+            </svg>
+
+            <svg class="ribbon ribbon-b" viewBox="0 0 160 160">
+                <path d="M27 45 Q80 5 132 45 Q153 64 125 85 L40 132"/>
+            </svg>
+
+            <svg class="ribbon ribbon-c" viewBox="0 0 160 160">
+                <path d="M30 35 L30 105 Q30 135 60 135 L130 135"/>
+            </svg>
+
+        </div>
+
+        <div class="brand">ABOL</div>
+        <div class="subtitle">COMMUNITY</div>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN PAGE -->
+
+<main class="main-page">
+
+    <header class="page-title">
+        <h1>OUR COMMUNITY</h1>
+        <p>EXPLORE ABOL SERVICES</p>
+    </header>
+
+    <section class="cards">
+
+        <!-- CARD 1: EMOJI PREMIUM -->
+        <article class="card">
+            <div class="card-top">
+                <div class="card-info">
+                    <h2>ربات ایموجی پرمیوم</h2>
+                    <a href="https://t.me/EmojiPremiumsBot"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="card-button">OPEN</a>
+                </div>
+
+                <img
+                    src="emoji-premium.png"
+                    class="image-frame"
+                    alt="Emoji Premium">
+            </div>
+        </article>
+
+        <!-- CARD 2: PERSIA CREATOR -->
+        <article class="card">
+            <div class="card-top">
+                <div class="card-info">
+                    <h2>ربات ساز پرشیا کریتور</h2>
+                    <a href="https://t.me/PersiaCreatorBot"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="card-button">OPEN</a>
+                </div>
+
+                <img
+                    src="persia-creator.png"
+                    class="image-frame"
+                    alt="Persia Creator">
+            </div>
+        </article>
+
+        <!-- CARD 3: PRIME MARKET -->
+        <article class="card">
+            <div class="card-top">
+                <div class="card-info">
+                    <h2>ربات پرایم مارکت</h2>
+                    <a href="https://t.me/PROMRKTBOT"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="card-button">OPEN</a>
+                </div>
+
+                <img
+                    src="prime-market.png"
+                    class="image-frame"
+                    alt="Prime Market">
+            </div>
+        </article>
+
+        <!-- CARD 4: UPLOADER -->
+        <article class="card">
+            <div class="card-top">
+                <div class="card-info">
+                    <h2>ربات آپلودر</h2>
+                    <a href="https://t.me/ABOLONEBOT"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="card-button">OPEN</a>
+                </div>
+
+                <img
+                    src="uploader.png"
+                    class="image-frame"
+                    alt="Uploader">
+            </div>
+        </article>
+
+        <!-- CARD 5: TELEGRAM CHANNEL -->
+        <article class="card">
+            <div class="card-top">
+                <div class="card-info">
+                    <h2>کانال تلگرام</h2>
+                    <a href="https://t.me/abolsniper"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="card-button">OPEN</a>
+                </div>
+
+                <img
+                    src="abol-channel.png"
+                    class="image-frame"
+                    alt="ABOL Channel">
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+</body>
+</html>
